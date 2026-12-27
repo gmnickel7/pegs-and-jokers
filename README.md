@@ -87,6 +87,6 @@ npm run check   # the same plus lint, formatting and tests, as run on every pull
 npm run fix     # fix what can be fixed automatically
 ```
 
-To publish a new version, publish a release with a new tag such as `v1.1.0`. The zip is built from it and added to the release.
+To publish a new version, publish a release with a new tag such as `v0.2`. The zip is built from it and added to the release.
 
 Fonts are under the SIL Open Font License (see `public/fonts/LICENSES.txt`).

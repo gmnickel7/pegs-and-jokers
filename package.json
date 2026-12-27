@@ -1,6 +1,6 @@
 {
   "name": "pegs-and-jokers",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "A private online Pegs and Jokers board game for 4, 6 or 8 friends, hosted on your own computer.",
   "private": true,
   "type": "module",
