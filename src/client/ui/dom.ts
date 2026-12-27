@@ -19,6 +19,7 @@ export const $dialog = typed(HTMLDialogElement);
 /** Sets markup, but only touches the page when something changed. Returns whether it did. */
 export function setHtml(node: HTMLElement, html: string): boolean {
   if (node.dataset.html === html) return false;
+  // eslint-disable-next-line no-unsanitized/property -- every call to setHtml is checked instead
   node.innerHTML = html;
   node.dataset.html = html;
   return true;

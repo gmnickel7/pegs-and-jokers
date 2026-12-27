@@ -1,14 +1,22 @@
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
+import noUnsanitized from 'eslint-plugin-no-unsanitized';
+import security from 'eslint-plugin-security';
 import globals from 'globals';
 import ts from 'typescript-eslint';
+
+const drawn = { methods: ['backSvg', 'faceSvg', 'symbolAt'] };
 
 export default ts.config(
   { ignores: ['dist/'] },
   js.configs.recommended,
+  security.configs.recommended,
   {
     linterOptions: { reportUnusedDisableDirectives: 'error' },
     rules: {
+      // These two flag every array index and every file name held in a variable.
+      'security/detect-non-literal-fs-filename': 'off',
+      'security/detect-object-injection': 'off',
       'default-case-last': 'error',
       eqeqeq: 'error',
       'no-nested-ternary': 'error',
@@ -31,6 +39,15 @@ export default ts.config(
         'error',
         { considerDefaultExhaustiveForUnions: true },
       ],
+    },
+  },
+  {
+    // Markup may only come from the functions that draw cards and symbols, never from players.
+    files: ['src/client/**/*.ts'],
+    plugins: { 'no-unsanitized': noUnsanitized },
+    rules: {
+      'no-unsanitized/method': ['error', { escape: drawn }, { setHtml: { properties: [1] } }],
+      'no-unsanitized/property': ['error', { escape: drawn }],
     },
   },
   {

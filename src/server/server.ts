@@ -150,7 +150,11 @@ export async function startServer({
     return state.versions[pass.seat] === pass.version ? pass : null;
   }
   const cookieOf = (req: http.IncomingMessage) =>
-    new RegExp(`(?:^|;\\s*)${KEY_COOKIE}=([^;]+)`).exec(req.headers.cookie ?? '')?.[1] ?? null;
+    (req.headers.cookie ?? '')
+      .split(';')
+      .map((part) => part.trim())
+      .find((part) => part.startsWith(`${KEY_COOKIE}=`))
+      ?.slice(KEY_COOKIE.length + 1) ?? null;
   const sameSite = (req: http.IncomingMessage) => {
     try {
       return new URL(req.headers.origin ?? '').host === req.headers.host;

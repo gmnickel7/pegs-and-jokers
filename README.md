@@ -73,6 +73,8 @@ The game follows the basic rules on [Pagat](https://www.pagat.com/race/pegsandjo
 
 TypeScript with no framework. `npm install` also builds it into `dist/`, and `npm run build` does so again after a change. The tests run on the source, so they need Node.js 22.18 or newer.
 
+A security scan runs before every commit and stops it if something is found. The same scan is part of the check that every pull request must pass. It needs an internet connection.
+
 | Folder        | What is in it                                               |
 | ------------- | ----------------------------------------------------------- |
 | `src/client/` | The page: the board, the cards and the live connection      |
@@ -83,6 +85,7 @@ TypeScript with no framework. `npm install` also builds it into `dist/`, and `np
 
 ```sh
 npm run build   # check the types and build
+npm run scan    # look for vulnerable packages, leaked secrets and risky code
 npm run check   # the same plus lint, formatting and tests, as run on every pull request
 npm run fix     # fix what can be fixed automatically
 ```
