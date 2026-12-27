@@ -1,0 +1,2 @@
+# Stops the commit if the security scan finds something.
+npm run scan

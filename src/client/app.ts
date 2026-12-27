@@ -181,6 +181,7 @@ function drawGame(game: GameView): void {
 function drawPiles(game: GameView, moved: boolean): void {
   const deck = state.you.deck;
   setHtml($('stock'), backSvg(deck));
+  // eslint-disable-next-line no-unsanitized/method -- a drawn card or nothing
   if (setHtml($('discard'), game.top ? faceSvg(deck, game.top) : '') && moved)
     $('discard').firstElementChild?.classList.add('fresh');
 }
@@ -657,6 +658,7 @@ function drawOver() {
   }
   const { team } = game.result;
   const winners = game.order.map((_, p) => p).filter((p) => p % game.teams === team);
+  // eslint-disable-next-line no-unsanitized/method -- only team symbols, joined together
   setHtml($('over-pegs'), winners.map((p) => symbolAt(p, game.teams)).join(''));
   if (winners.some((p) => p === game.me)) $('over-title').textContent = 'Your team wins!';
   else $('over-title').textContent = game.teams > 2 ? 'We have winners' : `${TEAM_NAMES[team]} win`;
