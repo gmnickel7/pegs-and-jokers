@@ -1,0 +1,29 @@
+{
+  "name": "pegs-and-jokers",
+  "version": "1.0.0",
+  "description": "A private online Pegs and Jokers board game for 4, 6 or 8 friends, hosted on your own computer.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node host/start.mjs",
+    "test": "node --test test/*.test.js",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --check .",
+    "check": "npm run lint && npm run format && npm test",
+    "fix": "eslint . --fix && prettier --write ."
+  },
+  "dependencies": {
+    "cloudflared": "^0.9.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}

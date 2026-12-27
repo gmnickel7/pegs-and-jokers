@@ -1,0 +1,61 @@
+@font-face {
+  font-family: Figtree;
+  src: url(fonts/figtree.woff2) format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bowlby One';
+  src: url(fonts/bowlby-one.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url(fonts/playfair-display.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Limelight';
+  src: url(fonts/limelight.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Silkscreen';
+  src: url(fonts/silkscreen.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rye';
+  src: url(fonts/rye.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Metamorphous';
+  src: url(fonts/metamorphous.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Josefin Sans';
+  src: url(fonts/josefin-sans.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Stardos Stencil';
+  src: url(fonts/stardos-stencil.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Upright';
+  src: url(fonts/cormorant-upright.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Almendra';
+  src: url(fonts/almendra.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Creepster';
+  src: url(fonts/creepster.woff2) format('woff2');
+  font-display: swap;
+}

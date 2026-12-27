@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#12343b" />
+    <title>Pegs and Jokers</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main id="game" hidden>
+      <section id="stage" aria-label="Board">
+        <div id="board">
+          <div id="piles">
+            <div id="stock"></div>
+            <div id="discard"></div>
+          </div>
+        </div>
+      </section>
+      <aside id="panel">
+        <header>
+          <h1>Pegs and Jokers</h1>
+          <nav>
+            <button id="open-guide" type="button">Card guide</button>
+            <button id="open-deck" type="button">Deck</button>
+            <button id="open-players" type="button">Players</button>
+          </nav>
+        </header>
+        <section id="lobby" class="scroll" hidden>
+          <div id="setup">
+            <fieldset>
+              <legend>Players</legend>
+              <div id="sizes" class="pick"></div>
+            </fieldset>
+            <fieldset id="team-choice">
+              <legend>Teams</legend>
+              <div id="team-kinds" class="pick"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Pegs you can move</legend>
+              <div id="share-kinds" class="pick"></div>
+            </fieldset>
+          </div>
+          <p id="lobby-note"></p>
+          <div id="lobby-people" class="people"></div>
+          <button id="start" class="main" type="button">Start game</button>
+        </section>
+        <section id="play" hidden>
+          <div id="turn" role="status">
+            <span id="turn-text"></span><button id="cover" type="button" hidden></button>
+          </div>
+          <div id="teams"></div>
+          <ol id="history" class="scroll" aria-label="What happened"></ol>
+          <div id="dock">
+            <p id="hint" role="status"></p>
+            <div id="hand"></div>
+            <div id="actions">
+              <button id="clear" type="button">Clear</button>
+              <button id="go" class="main" type="button">Play</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <p id="offline" role="alert" hidden>Connection lost. Reconnecting. Your game is saved.</p>
+    <p id="toast" role="alert" hidden></p>
+    <div id="gate">
+      <div>
+        <h1>Pegs and Jokers</h1>
+        <p id="gate-text">Connecting</p>
+        <button id="gate-again" type="button" hidden>Use this tab</button>
+      </div>
+    </div>
+
+    <dialog id="deck-dialog" aria-labelledby="deck-title">
+      <h2 id="deck-title">Choose your deck</h2>
+      <p>Only you see this choice. The cards stay the same.</p>
+      <div id="decks" class="scroll"></div>
+      <form method="dialog"><button class="main">Done</button></form>
+    </dialog>
+    <dialog id="players-dialog" aria-labelledby="players-title">
+      <h2 id="players-title">Players</h2>
+      <div id="dialog-people" class="people scroll"></div>
+      <div id="host-tools">
+        <button id="cover-any" type="button"></button>
+        <button id="end" type="button">End this game</button>
+      </div>
+      <form method="dialog"><button class="main">Done</button></form>
+    </dialog>
+    <dialog id="guide-dialog" aria-labelledby="guide-title">
+      <h2 id="guide-title">Card guide</h2>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr>
+              <th>Ace</th>
+              <td>Bring a peg out, or move 1</td>
+            </tr>
+            <tr>
+              <th>K, Q, J</th>
+              <td>Bring a peg out, or move 10</td>
+            </tr>
+            <tr>
+              <th>2 to 6, 9, 10</th>
+              <td>Move that many holes</td>
+            </tr>
+            <tr>
+              <th>7</th>
+              <td>Move 7, or split it between two pegs</td>
+            </tr>
+            <tr>
+              <th>8</th>
+              <td>Move back 8</td>
+            </tr>
+            <tr>
+              <th>Joker</th>
+              <td>Take a peg from start or the track straight onto anyone else’s peg</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>Play a card if any can move a peg. You never have to play a joker.</li>
+          <li id="guide-share"></li>
+          <li>A peg can pass other colors, but never its own.</li>
+          <li>Landing on an opponent sends that peg back to its start.</li>
+          <li>
+            Landing on a partner sends that peg to the ringed hole by its home. You can’t do this if
+            they already have a peg there.
+          </li>
+          <li>Turn into home from that ringed hole, by exact count.</li>
+          <li>The first team with every peg home wins.</li>
+        </ul>
+      </div>
+      <form method="dialog"><button class="main">Done</button></form>
+    </dialog>
+    <dialog id="ask-dialog" aria-labelledby="ask-title">
+      <h2 id="ask-title"></h2>
+      <p id="ask-text"></p>
+      <div class="row">
+        <button id="ask-no" type="button">Cancel</button
+        ><button id="ask-yes" class="main" type="button"></button>
+      </div>
+    </dialog>
+    <dialog id="over-dialog" aria-labelledby="over-title">
+      <div id="over-pegs"></div>
+      <h2 id="over-title"></h2>
+      <p id="over-text"></p>
+      <div class="row">
+        <button id="over-look" type="button">See the board</button
+        ><button id="over-again" class="main" type="button">Play again</button>
+      </div>
+    </dialog>
+  </body>
+</html>

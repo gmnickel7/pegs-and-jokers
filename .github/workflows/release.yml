@@ -1,0 +1,30 @@
+# Pushing a tag such as v1.0.0 publishes a zip that runs without installing anything first.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+      - run: npm ci --omit=dev
+      - name: Build the zip
+        run: |
+          mkdir pegs-and-jokers
+          cp -r README.md package.json package-lock.json node_modules host src public Start* pegs-and-jokers/
+          zip -qr pegs-and-jokers.zip pegs-and-jokers
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" pegs-and-jokers.zip --title "$GITHUB_REF_NAME" --notes "Download pegs-and-jokers.zip and unzip it. The README explains how to start."
