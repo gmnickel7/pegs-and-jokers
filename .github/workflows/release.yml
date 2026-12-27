@@ -1,9 +1,9 @@
-# Pushing a tag such as v1.0.0 publishes a zip that runs without installing anything first.
+# Publishing a release adds a zip that runs without installing anything first.
 name: Release
 
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -24,7 +24,8 @@ jobs:
           mkdir pegs-and-jokers
           cp -r README.md package.json package-lock.json node_modules host src public Start* pegs-and-jokers/
           zip -qr pegs-and-jokers.zip pegs-and-jokers
-      - name: Publish it
+      - name: Add it to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" pegs-and-jokers.zip --title "$GITHUB_REF_NAME" --notes "Download pegs-and-jokers.zip and unzip it. The README explains how to start."
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" pegs-and-jokers.zip
