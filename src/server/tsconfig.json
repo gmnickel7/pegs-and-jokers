@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": ".", "outDir": "../../dist/server", "types": ["node"] },
+  "include": ["."],
+  "references": [{ "path": "../shared" }]
+}

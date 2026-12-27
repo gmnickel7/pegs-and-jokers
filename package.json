@@ -8,11 +8,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node host/start.mjs",
-    "test": "node --test test/*.test.js",
+    "start": "node dist/server/start.js",
+    "build": "tsc -b",
+    "prepare": "npm run build",
+    "test": "node --test test/*.test.ts",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --check .",
-    "check": "npm run lint && npm run format && npm test",
+    "check": "npm run build && npm run lint && npm run format && npm test",
     "fix": "eslint . --fix && prettier --write ."
   },
   "dependencies": {
@@ -21,9 +23,13 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.1",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0"
   }
 }

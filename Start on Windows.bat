@@ -27,15 +27,16 @@ if errorlevel 1 goto failed
 move /y "%SHARED%\node.part" "%SHARED%\node.exe" >nul
 
 :run
-if exist "node_modules\ws" goto play
-call npm ci --omit=dev
-if exist "node_modules\ws" goto play
+if exist "node_modules\ws" if exist "dist\server\start.js" goto play
+rem This is the source code, not the ready-made zip. Installing it also builds it.
+call npm ci
+if exist "node_modules\ws" if exist "dist\server\start.js" goto play
 echo Some files are missing. Download the ready-made zip from the Releases page instead.
 pause
 exit /b 1
 
 :play
-"%NODE%" host\start.mjs %*
+"%NODE%" dist\server\start.js %*
 echo.
 echo The game has stopped.
 pause

@@ -29,8 +29,9 @@ if [ -z "$NODE" ]; then
   NODE="$SHARED/node"
   works "$NODE" || { echo "Could not download Node.js. Check your connection and try again."; exit 1; }
 fi
-if [ ! -d node_modules/ws ]; then
-  if command -v npm >/dev/null; then npm ci --omit=dev || exit 1
+if [ ! -d node_modules/ws ] || [ ! -f dist/server/start.js ]; then
+  # This is the source code, not the ready-made zip. Installing it also builds it.
+  if command -v npm >/dev/null; then npm ci || exit 1
   else echo "Some files are missing. Download the ready-made zip from the Releases page instead."; exit 1; fi
 fi
-exec "$NODE" host/start.mjs "$@"
+exec "$NODE" dist/server/start.js "$@"

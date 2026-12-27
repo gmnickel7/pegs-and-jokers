@@ -71,17 +71,19 @@ The game follows the basic rules on [Pagat](https://www.pagat.com/race/pegsandjo
 
 ## Work on the code
 
-Plain JavaScript with no framework and no build step.
+TypeScript with no framework. `npm install` also builds it into `dist/`, and `npm run build` does so again after a change. The tests run on the source, so they need Node.js 22.18 or newer.
 
-| Folder    | What is in it                                          |
-| --------- | ------------------------------------------------------ |
-| `public/` | The page. `rules.js` is shared with the server         |
-| `src/`    | The game engine, who may do what, and the signed links |
-| `host/`   | The web server, the saved game and the tunnel          |
-| `test/`   | Tests for each rule, and whole random games            |
+| Folder        | What is in it                                               |
+| ------------- | ----------------------------------------------------------- |
+| `src/client/` | The page: the board, the cards and the live connection      |
+| `src/server/` | The game engine, who may do what, the web server and tunnel |
+| `src/shared/` | The rules and the messages, used by both                    |
+| `public/`     | The page's HTML, styles and fonts                           |
+| `test/`       | Tests for each rule, and whole random games                 |
 
 ```sh
-npm run check   # lint, formatting and tests, as run on every pull request
+npm run build   # check the types and build
+npm run check   # the same plus lint, formatting and tests, as run on every pull request
 npm run fix     # fix what can be fixed automatically
 ```
 
